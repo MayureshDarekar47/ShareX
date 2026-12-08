@@ -1324,13 +1324,8 @@ export default function DashboardPage() {
       </div>
 
       {activeTab === 'send' && (
-        <div className="dashboard">
-          <div className="dashboard-col">
-            <SendPanel />
-          </div>
-          <div className="dashboard-col">
-            <TransfersPanel onPreviewImage={setPreviewImage} />
-          </div>
+        <div style={{ maxWidth: 680, margin: '0 auto' }}>
+          <SendPanel />
         </div>
       )}
 
