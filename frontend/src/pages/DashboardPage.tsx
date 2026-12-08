@@ -1326,7 +1326,7 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.25rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap-reverse', gap: '0.75rem', marginBottom: '1.25rem' }}>
       <div className="tabs" role="tablist" style={{ marginBottom: 0 }}>
         <button
           className={`tab-btn ${activeTab === 'send' ? 'active' : ''}`}
