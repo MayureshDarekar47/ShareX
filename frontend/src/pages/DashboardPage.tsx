@@ -822,26 +822,26 @@ function DevicesPanel() {
                     background: isPaired ? 'rgba(16, 185, 129, 0.06)' : undefined,
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1', minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: '1', minWidth: 140 }}>
                     <div className="device-avatar">{getDeviceEmoji(d.os)}</div>
-                    <div className="device-info">
-                      <div className="device-name" style={{ fontWeight: 600 }}>{d.name}</div>
+                    <div className="device-info" style={{ minWidth: 0 }}>
+                      <div className="device-name" style={{ fontWeight: 600, whiteSpace: 'normal', overflow: 'visible', textOverflow: 'unset' }}>{d.name}</div>
                       <div className="device-meta" style={{ fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)' }}>
-                        {d.os} · {d.type} {isPaired ? '· ✓ Paired' : ''}
+                        {d.os} {isPaired ? '· ✓ Paired' : ''}
                       </div>
                     </div>
                   </div>
 
-                  <div className="device-card-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <div className="device-card-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: isPaired ? 'nowrap' : 'wrap' }}>
                     {isPaired ? (
                       <>
-                        <span style={{ fontSize: '0.8rem', color: '#10b981', fontWeight: 600 }}>
+                        <span style={{ fontSize: '0.76rem', color: '#10b981', fontWeight: 600, whiteSpace: 'nowrap' }}>
                           ✓ Connected
                         </span>
                         <button
                           className="btn btn-ghost btn-sm"
                           onClick={() => disconnectDevice()}
-                          style={{ color: '#ef4444', fontSize: '0.8rem' }}
+                          style={{ color: '#ef4444', fontSize: '0.76rem', padding: '0.25rem 0.45rem', whiteSpace: 'nowrap' }}
                         >
                           Disconnect
                         </button>
@@ -849,7 +849,7 @@ function DevicesPanel() {
                           className="btn btn-primary btn-sm"
                           onClick={() => handleQuickSend(d.id)}
                           id={`send-to-${d.id}`}
-                          style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}
+                          style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.76rem', padding: '0.3rem 0.6rem', whiteSpace: 'nowrap' }}
                         >
                           <span>📤</span> Send File
                         </button>
