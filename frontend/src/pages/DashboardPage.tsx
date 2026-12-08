@@ -523,9 +523,6 @@ function SendPanel() {
               <div className="radar-box">
                 <div className="radar-ring">📡</div>
                 <div style={{ fontWeight: 600, fontSize: '0.92rem' }}>Looking for nearby devices...</div>
-                <div className="fs-xs text-muted" style={{ maxWidth: 320, lineHeight: 1.4 }}>
-                  Open <strong>{window.location.host}</strong> on your other phone or laptop on the same Wi-Fi / LAN to connect.
-                </div>
                 <button
                   type="button"
                   className="btn btn-ghost btn-sm"
@@ -764,7 +761,7 @@ function DevicesPanel() {
   const otherDevices = devices.filter((d) => d.id !== myDevice?.id);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div className="dashboard">
       {/* Hidden file input for quick direct send */}
       <input
         ref={fileInputRef}
@@ -774,7 +771,8 @@ function DevicesPanel() {
         onChange={handleFilePicked}
       />
 
-      {/* Your current device */}
+      <div className="dashboard-col">
+        {/* Your current device */}
       {myDevice && (
         <div className="card">
           <div className="card-header">
@@ -831,9 +829,6 @@ function DevicesPanel() {
         <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <span className="card-title">🌐 Online on Same Wi-Fi ({otherDevices.length})</span>
-            <div className="fs-xs text-muted" style={{ marginTop: '0.2rem' }}>
-              Auto-discovered devices connected to your same network
-            </div>
           </div>
           <button className="btn btn-ghost btn-sm" onClick={refreshDevices} id="refresh-devices-btn">
             ↺ Refresh
@@ -846,9 +841,6 @@ function DevicesPanel() {
               <span className="empty-title" style={{ marginTop: '0.5rem', fontWeight: 600 }}>
                 Looking for nearby devices...
               </span>
-              <p className="empty-subtitle" style={{ fontSize: '0.85rem', color: 'var(--text-muted, #94a3b8)', maxWidth: 420, margin: '0.5rem auto 0' }}>
-                Open <strong>{window.location.host}</strong> on your other phone, tablet, or laptop on the <strong>same Wi-Fi</strong>. They will appear here automatically!
-              </p>
             </div>
           ) : (
             otherDevices.map((d) => {
@@ -934,6 +926,12 @@ function DevicesPanel() {
             })
           )}
         </div>
+      </div>
+      </div>
+
+      <div className="dashboard-col">
+        {/* Instant connect & QR card */}
+        <ConnectDeviceCard />
       </div>
     </div>
   );
@@ -1049,9 +1047,6 @@ function ConnectDeviceCard() {
       <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
         <div>
           <span className="card-title">🌐 Connect Longer Distance Devices</span>
-          <div className="fs-xs text-muted" style={{ marginTop: '0.2rem' }}>
-            For distant devices on mobile data or different Wi-Fi networks
-          </div>
         </div>
         <button
           className="btn btn-ghost btn-sm"
@@ -1063,22 +1058,6 @@ function ConnectDeviceCard() {
       </div>
 
       <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center' }}>
-        {/* Notice for longer distance */}
-        <div
-          style={{
-            width: '100%',
-            padding: '0.75rem 1rem',
-            background: 'rgba(99, 102, 241, 0.08)',
-            border: '1px solid rgba(99, 102, 241, 0.22)',
-            borderRadius: 'var(--radius-md)',
-            fontSize: '0.82rem',
-            lineHeight: 1.5,
-            color: 'var(--text-secondary)',
-          }}
-        >
-          📍 <strong>Wi-Fi Devices:</strong> Same Wi-Fi wale devices upar auto-radar me dikhte hain. Ye <strong>QR Code &amp; 6-Digit PIN</strong> sirf un <strong>Longer Distance</strong> devices ke liye hai jo alag network ya mobile data par hain.
-        </div>
-
         {/* Instant QR Code */}
         <div style={{ textAlign: 'center' }}>
           <div
@@ -1484,32 +1463,17 @@ export default function DashboardPage() {
           </div>
           <div className="dashboard-col">
             <TransfersPanel onPreviewImage={setPreviewImage} />
-
-            {/* Instant connect & QR card */}
-            <ConnectDeviceCard />
           </div>
         </div>
       )}
 
-      {activeTab === 'devices' && (
-        <div style={{ maxWidth: 600 }}>
-          <DevicesPanel />
-        </div>
-      )}
+      {activeTab === 'devices' && <DevicesPanel />}
 
       {activeTab === 'history' && (
         <div style={{ maxWidth: 700 }}>
           <HistoryPanel />
         </div>
       )}
-
-      <div className="warning-banner mt-2">
-        <span className="warning-icon">ℹ️</span>
-        <div className="fs-xs">
-          All transfers stay on your local network. <strong>Safari on iOS</strong> may prompt to save files differently.
-          Background transfers are limited by the browser — keep this tab open during transfers.
-        </div>
-      </div>
 
       {/* Image Preview Modal */}
       <ImagePreviewModal image={previewImage} onClose={() => setPreviewImage(null)} />
