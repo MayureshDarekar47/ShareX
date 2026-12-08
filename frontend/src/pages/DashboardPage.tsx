@@ -162,13 +162,16 @@ function ImagePreviewModal({
 function TransferCard({
   transfer,
   onPreviewImage,
+  isLatest = false,
 }: {
   transfer: ActiveTransfer;
   onPreviewImage?: (img: { url: string; name: string }) => void;
+  isLatest?: boolean;
 }) {
   const { cancelTransfer, retryTransfer, downloadFile, approveIncomingTransfer } = useApp();
   const { addToast } = useContext(ToastContext);
   const totalSize = transfer.fileInfos.reduce((s, f) => s + f.size, 0);
+  const [timeLabel] = useState(() => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
 
   const handleDownload = (i: number) => {
     downloadFile(transfer.transferId, i, transfer.fileInfos[i].name);
@@ -216,9 +219,16 @@ function TransferCard({
                 : <>To: peer</>}
             </div>
           </div>
-          <span className={`transfer-status-badge ${getStatusBadgeClass(transfer.status)}`}>
-            {getStatusLabel(transfer.status)}
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            {isLatest && (
+              <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '0.15rem 0.45rem', borderRadius: '999px', background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
+                LATEST
+              </span>
+            )}
+            <span className={`transfer-status-badge ${getStatusBadgeClass(transfer.status)}`}>
+              {getStatusLabel(transfer.status)}
+            </span>
+          </div>
         </div>
 
         {isWaiting && (
@@ -246,6 +256,8 @@ function TransferCard({
               wordBreak: 'break-word',
               fontFamily: 'inherit',
               lineHeight: 1.5,
+              maxHeight: '2.5cm',
+              overflowY: 'auto',
               opacity: isWaiting ? 0.7 : 1,
             }}
           >
@@ -258,6 +270,7 @@ function TransferCard({
             <button className="btn btn-secondary btn-sm" onClick={handleCopy} style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
               <span>📋</span> Copy Text
             </button>
+            <span className="fs-xs text-muted" style={{ marginLeft: 'auto', alignSelf: 'center' }}>{timeLabel}</span>
             {isUrl && (
               <a
                 href={transfer.textContent}
@@ -712,8 +725,8 @@ function TransfersPanel({ onPreviewImage }: { onPreviewImage?: (img: { url: stri
         <span className="card-title">⇄ Active Transfers ({activeTransfers.length})</span>
       </div>
       <div className="card-body" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        {activeTransfers.map((t) => (
-          <TransferCard key={t.id} transfer={t} onPreviewImage={onPreviewImage} />
+        {activeTransfers.map((t, index) => (
+          <TransferCard key={t.id} transfer={t} isLatest={index === 0} onPreviewImage={onPreviewImage} />
         ))}
       </div>
     </div>

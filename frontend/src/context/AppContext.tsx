@@ -167,6 +167,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   );
   const [pairedDevice, setPairedDevice] = useState<Device | null>(null);
+  const pairedDeviceRef = useRef<Device | null>(null);
+  useEffect(() => {
+    pairedDeviceRef.current = pairedDevice;
+  }, [pairedDevice]);
   const [pairingWithDevice, setPairingWithDevice] = useState<Device | null>(null);
   const [pairingStatus, setPairingStatus] = useState<'idle' | 'requesting' | 'connected'>('idle');
   const [incomingConnectRequest, setIncomingConnectRequest] = useState<Device | null>(null);
@@ -290,6 +294,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           },
           onTransferRequest: (reqData: any) => {
             console.log('Incoming transfer request from peer:', reqData);
+            const current = myDevRef.current;
+            if (current && pairedDeviceRef.current && pairedDeviceRef.current.id === reqData.fromDevice?.id) {
+              supabaseService.respondTransfer(current.id, reqData.fromDevice.id, reqData.transferId, true);
+              const isText = reqData.transferType === 'text';
+              if (isText) {
+                const incoming: ActiveTransfer = {
+                  id: `inc-${reqData.transferId}`,
+                  transferId: reqData.transferId,
+                  files: [],
+                  fileInfos: reqData.files,
+                  receiverId: current.id,
+                  status: 'completed',
+                  progress: 100,
+                  speed: 0,
+                  eta: 0,
+                  direction: 'receive',
+                  senderName: reqData.fromDevice.name,
+                  transferType: reqData.transferType,
+                  textContent: reqData.textContent,
+                };
+                setActiveTransfers((prev) => [incoming, ...prev]);
+              }
+              return;
+            }
             setIncomingTransferRequest(reqData);
           },
           onTransferApproval: (apprData: any) => {
@@ -1110,22 +1138,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     if (approved) {
       const isText = incomingTransferRequest.transferType === 'text';
-      const incoming: ActiveTransfer = {
-        id: `inc-${incomingTransferRequest.transferId}`,
-        transferId: incomingTransferRequest.transferId,
-        files: [],
-        fileInfos: incomingTransferRequest.files,
-        receiverId: current.id,
-        status: isText ? 'completed' : 'approved',
-        progress: isText ? 100 : 0,
-        speed: 0,
-        eta: 0,
-        direction: 'receive',
-        senderName: incomingTransferRequest.fromDevice.name,
-        transferType: incomingTransferRequest.transferType,
-        textContent: incomingTransferRequest.textContent,
-      };
-      setActiveTransfers((prev) => [incoming, ...prev]);
+      if (isText) {
+        const incoming: ActiveTransfer = {
+          id: `inc-${incomingTransferRequest.transferId}`,
+          transferId: incomingTransferRequest.transferId,
+          files: [],
+          fileInfos: incomingTransferRequest.files,
+          receiverId: current.id,
+          status: 'completed',
+          progress: 100,
+          speed: 0,
+          eta: 0,
+          direction: 'receive',
+          senderName: incomingTransferRequest.fromDevice.name,
+          transferType: incomingTransferRequest.transferType,
+          textContent: incomingTransferRequest.textContent,
+        };
+        setActiveTransfers((prev) => [incoming, ...prev]);
+      }
     }
 
     setIncomingTransferRequest(null);
