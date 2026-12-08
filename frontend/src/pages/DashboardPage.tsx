@@ -1025,8 +1025,8 @@ function ConnectDeviceCard() {
               style={{ width: 130, height: 130, display: 'block', borderRadius: '4px' }}
             />
           </div>
-          <p className="fs-xs text-muted" style={{ margin: '0.6rem 0 0', maxWidth: 280 }}>
-            Scan with phone camera or open <strong style={{ color: 'var(--text-accent)' }}>{window.location.host}</strong>
+          <p className="fs-xs text-muted" style={{ margin: '0.6rem 0 0' }}>
+            Scan QR to connect
           </p>
         </div>
 
@@ -1057,7 +1057,7 @@ function ConnectDeviceCard() {
             {displayPin}
           </div>
           <div className="fs-xs text-muted">
-            Share this PIN to pair directly across different networks
+            Share PIN to pair
           </div>
 
           <form onSubmit={handleConnectByPin} style={{ display: 'flex', gap: '0.5rem', marginTop: '0.85rem' }}>
