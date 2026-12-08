@@ -22,12 +22,12 @@
   --text-muted: #94a3b8;
   --text-accent: #4f46e5;
 
-  --border-subtle: #f1f5f9;
-  --border-default: #e2e8f0;
-  --border-strong: #cbd5e1;
+  --border-subtle: #000000;
+  --border-default: #000000;
+  --border-strong: #000000;
 
   --glass-bg: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border: #000000;
   --glass-blur: 16px;
 
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
