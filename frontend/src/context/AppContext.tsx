@@ -1003,18 +1003,35 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     sendFiles(t.receiverId, t.files);
   }, [activeTransfers, sendFiles]);
 
-  const downloadFile = useCallback((transferId: string, fileIndex: number, filename: string) => {
-    const t = activeTransfers.find((at) => at.transferId === transferId || at.id === transferId);
+  const downloadFile = useCallback(async (transferId: string, fileIndex: number, filename: string) => {
+    const t =
+      activeTransfers.find((at) => at.transferId === transferId || at.id === transferId) ||
+      (transferHistory as any[]).find((ht) => ht.transferId === transferId || ht.id === transferId);
     const directUrl = t?.downloadUrls?.[fileIndex] || t?.downloadUrls?.[0];
     const url = directUrl || api.downloadUrl(transferId, fileIndex);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.target = '_blank';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  }, [activeTransfers]);
+
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Download failed');
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    } catch {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  }, [activeTransfers, transferHistory]);
 
   const renameDevice = useCallback(async (id: string, name: string) => {
     if (myDevice && id === myDevice.id) {
