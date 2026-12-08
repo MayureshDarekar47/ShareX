@@ -776,7 +776,7 @@ function DevicesPanel() {
       <div className="card">
         <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <span className="card-title">🌐 Online on Same Wi-Fi ({otherDevices.length})</span>
+            <span className="card-title">🌐 Online Devices ({otherDevices.length})</span>
           </div>
           <button className="btn btn-ghost btn-sm" onClick={refreshDevices} id="refresh-devices-btn">
             ↺ Refresh
