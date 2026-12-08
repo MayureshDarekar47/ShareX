@@ -1167,24 +1167,24 @@ export default function DashboardPage() {
                 {getDeviceEmoji(incomingTransferRequest.fromDevice.os)}
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '1.15rem', color: '#fff' }}>
+                <div style={{ fontWeight: 700, fontSize: '1.15rem', color: 'var(--text-primary)' }}>
                   {incomingTransferRequest.transferType === 'text' ? '💬 Message Request' : '📥 File Transfer Request'} from "{incomingTransferRequest.fromDevice.name}"
                 </div>
-                <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  {incomingTransferRequest.transferType === 'text'
-                    ? 'Wants to send you a text message / link'
-                    : `Wants to send ${incomingTransferRequest.files.length} file(s) (${formatBytes(incomingTransferRequest.totalSize)})`}
-                </div>
+                {incomingTransferRequest.transferType !== 'text' && (
+                  <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                    {`${incomingTransferRequest.files.length} file(s) · ${formatBytes(incomingTransferRequest.totalSize)}`}
+                  </div>
+                )}
                 {incomingTransferRequest.transferType === 'text' && incomingTransferRequest.textContent && (
                   <div
                     className="fs-xs"
                     style={{
                       marginTop: '0.35rem',
                       padding: '0.35rem 0.65rem',
-                      background: 'rgba(0,0,0,0.3)',
+                      background: 'var(--bg-elevated)',
+                      border: '1px solid var(--border-default)',
                       borderRadius: '6px',
-                      fontStyle: 'italic',
-                      color: 'var(--text-muted, #94a3b8)',
+                      color: 'var(--text-primary)',
                       maxWidth: 380,
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
