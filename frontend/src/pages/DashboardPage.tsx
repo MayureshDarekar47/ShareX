@@ -772,59 +772,7 @@ function DevicesPanel() {
       />
 
       <div className="dashboard-col">
-        {/* Your current device */}
-      {myDevice && (
-        <div className="card">
-          <div className="card-header">
-            <span className="card-title">📱 Your Device</span>
-          </div>
-          <div className="card-body">
-            <div className="device-card" style={{ cursor: 'default', border: '1px solid var(--accent, #6366f1)' }}>
-              <div className="device-avatar">{getDeviceEmoji(myDevice.os)}</div>
-              <div className="device-info">
-                {editingId === myDevice.id ? (
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
-                    <input
-                      className="input"
-                      value={editName}
-                      onChange={(e) => setEditName(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') handleRename(myDevice.id);
-                        if (e.key === 'Escape') setEditingId(null);
-                      }}
-                      autoFocus
-                      style={{ padding: '0.25rem 0.5rem', fontSize: '0.85rem' }}
-                      id="rename-my-device-input"
-                    />
-                    <button className="btn btn-primary btn-sm" onClick={() => handleRename(myDevice.id)}>✓</button>
-                    <button className="btn btn-ghost btn-sm" onClick={() => setEditingId(null)}>✕</button>
-                  </div>
-                ) : (
-                  <>
-                    <div className="device-name">
-                      {myDevice.name} <span className="fs-xs text-muted">(you)</span>
-                    </div>
-                    <div className="device-meta">{myDevice.os} · {myDevice.type}</div>
-                  </>
-                )}
-              </div>
-              {editingId !== myDevice.id && (
-                <button
-                  className="btn btn-ghost btn-sm"
-                  onClick={() => { setEditingId(myDevice.id); setEditName(myDevice.name); }}
-                  title="Rename your device"
-                  id="rename-device-btn"
-                >
-                  ✏ Rename
-                </button>
-              )}
-              <div className="status-dot connected" title="Online" />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Online devices on same Wi-Fi */}
+        {/* Online devices on same Wi-Fi */}
       <div className="card">
         <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
@@ -1157,7 +1105,8 @@ export default function DashboardPage() {
   return (
     <div className="fade-in" style={{ paddingTop: '1.5rem' }}>
       {/* Device Info & Quick Name Change Bar */}
-      <div
+      {activeTab === 'send' && (
+        <div
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -1193,6 +1142,7 @@ export default function DashboardPage() {
           <span>✏️</span> Change Name
         </button>
       </div>
+      )}
 
       {/* Bluetooth style incoming connection request modal/banner */}
       {incomingConnectRequest && (
@@ -1201,19 +1151,15 @@ export default function DashboardPage() {
           style={{
             border: '2px solid var(--accent, #6366f1)',
             background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.15) 100%)',
-            boxShadow: '0 8px 30px rgba(99, 102, 241, 0.3)',
-            animation: 'pulse 2s infinite'
+            boxShadow: '0 8px 30px rgba(99, 102, 241, 0.3)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem', flexWrap: 'wrap', gap: '1rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
               <div className="device-avatar" style={{ fontSize: '2rem' }}>{getDeviceEmoji(incomingConnectRequest.os)}</div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '1.15rem', color: '#fff' }}>
+                <div style={{ fontWeight: 700, fontSize: '1.15rem', color: 'var(--text-primary)' }}>
                   📱 Connection Request from "{incomingConnectRequest.name}"
-                </div>
-                <div style={{ fontSize: '0.85rem', color: 'var(--text-muted, #94a3b8)' }}>
-                  This device wants to connect and share files with you.
                 </div>
               </div>
             </div>
@@ -1253,7 +1199,6 @@ export default function DashboardPage() {
             border: '2px solid var(--accent-primary)',
             background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(139, 92, 246, 0.18) 100%)',
             boxShadow: '0 8px 32px rgba(99, 102, 241, 0.35)',
-            animation: 'pulse 2s infinite',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '1rem', flexWrap: 'wrap', gap: '1rem' }}>
@@ -1324,44 +1269,6 @@ export default function DashboardPage() {
               </button>
             </div>
           </div>
-        </div>
-      )}
-
-      {/* Paired Device Status Banner */}
-      {pairedDevice && (
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '0.75rem 1.25rem',
-            background: 'rgba(16, 185, 129, 0.12)',
-            border: '1px solid #10b981',
-            borderRadius: '10px',
-            marginBottom: '1.25rem'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-            <div className="status-dot connected" style={{ width: 10, height: 10 }} />
-            <div>
-              <span style={{ color: '#10b981', fontWeight: 600 }}>Connected to: </span>
-              <strong style={{ fontSize: '1.05rem' }}>{pairedDevice.name}</strong>
-              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)', marginLeft: '0.5rem' }}>
-                ({pairedDevice.os} · {pairedDevice.type})
-              </span>
-            </div>
-          </div>
-          <button
-            className="btn btn-ghost btn-sm"
-            onClick={() => {
-              disconnectDevice();
-              addToast('info', 'Disconnected from device');
-            }}
-            style={{ color: '#ef4444' }}
-            id="disconnect-device-btn"
-          >
-            Disconnect
-          </button>
         </div>
       )}
 

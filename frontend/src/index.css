@@ -273,7 +273,6 @@ code, pre {
   color: var(--text-primary);
   cursor: pointer;
   transition: all var(--transition-fast);
-  max-width: 170px;
   min-width: 0;
   font-family: inherit;
   font-size: 0.82rem;
@@ -287,10 +286,7 @@ code, pre {
 }
 
 .nav-status-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
-  min-width: 0;
 }
 
 .nav-status-edit {
@@ -969,22 +965,25 @@ code, pre {
 
 /* ── Mode Pill Switcher ── */
 .mode-pill-group {
-  display: flex;
-  gap: 0.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  gap: 0.35rem;
   background: var(--bg-elevated);
-  padding: 0.2rem;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-default);
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-default);
 }
 
 .mode-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  font-weight: 600;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border-radius: calc(var(--radius-md) - 2px);
+  font-size: 0.92rem;
+  font-weight: 700;
   border: none;
   background: transparent;
   color: var(--text-secondary);
