@@ -826,19 +826,19 @@ function DevicesPanel() {
                           ✓ Connected
                         </span>
                         <button
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => disconnectDevice()}
+                          style={{ color: '#ef4444', fontSize: '0.8rem' }}
+                        >
+                          Disconnect
+                        </button>
+                        <button
                           className="btn btn-primary btn-sm"
                           onClick={() => handleQuickSend(d.id)}
                           id={`send-to-${d.id}`}
                           style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}
                         >
                           <span>📤</span> Send File
-                        </button>
-                        <button
-                          className="btn btn-ghost btn-sm"
-                          onClick={() => disconnectDevice()}
-                          style={{ color: '#ef4444', fontSize: '0.8rem' }}
-                        >
-                          Disconnect
                         </button>
                       </>
                     ) : isRequesting ? (
@@ -887,7 +887,7 @@ function DevicesPanel() {
 
 // ── History Panel ──
 function HistoryPanel() {
-  const { transferHistory, clearHistory } = useApp();
+  const { transferHistory, clearHistory, downloadFile } = useApp();
   const { addToast } = useContext(ToastContext);
 
   const handleClear = async () => {
@@ -925,18 +925,45 @@ function HistoryPanel() {
           const date = new Date(t.createdAt);
           return (
             <div key={t.id} className={`transfer-card ${t.status}`}>
-              <div className="flex justify-between items-center">
-                <div>
+              <div className="flex justify-between items-center" style={{ gap: '0.5rem', flexWrap: 'wrap' }}>
+                <div style={{ minWidth: 0, flex: 1 }}>
                   <div className="transfer-files fs-sm">
-                    {t.files?.length === 1 ? t.files[0].name : `${t.files?.length || 0} files`}
+                    {t.transferType === 'text'
+                      ? (t.textContent || 'Text message')
+                      : (t.files?.length === 1 ? t.files[0].name : `${t.files?.length || 0} files`)}
                   </div>
                   <div className="transfer-size">
-                    {formatBytes(totalSize)} · {date.toLocaleString()}
+                    {t.transferType === 'text' ? 'Text / Link' : formatBytes(totalSize)} · {date.toLocaleString()}
                   </div>
                 </div>
-                <span className={`transfer-status-badge ${getStatusBadgeClass(t.status)}`}>
-                  {getStatusLabel(t.status)}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
+                  {t.status === 'completed' && t.transferType === 'text' && t.textContent && (
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(t.textContent);
+                        addToast('success', 'Copied to clipboard!');
+                      }}
+                    >
+                      📋 Copy
+                    </button>
+                  )}
+                  {t.status === 'completed' && t.transferType !== 'text' && t.files?.length > 0 && (
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => {
+                        t.files.forEach((f: any, idx: number) => downloadFile(t.id, idx, f.name));
+                      }}
+                    >
+                      ⬇ Open
+                    </button>
+                  )}
+                  <span className={`transfer-status-badge ${getStatusBadgeClass(t.status)}`}>
+                    {getStatusLabel(t.status)}
+                  </span>
+                </div>
               </div>
             </div>
           );
@@ -1088,7 +1115,7 @@ export default function DashboardPage() {
   const {
     devices, hostInfo, qrCode, qrUrl, myDevice, isHost, hostPin, pendingDevices, approveDeviceRequest,
     incomingConnectRequest, respondToConnectRequest, pairedDevice, disconnectDevice, openNameSetup,
-    incomingTransferRequest, respondToTransferRequest
+    incomingTransferRequest, respondToTransferRequest, activeTransfers
   } = useApp();
   const { addToast } = useContext(ToastContext);
   const [activeTab, setActiveTab] = useState<'send' | 'devices' | 'history'>('send');
@@ -1324,9 +1351,20 @@ export default function DashboardPage() {
       </div>
 
       {activeTab === 'send' && (
-        <div style={{ maxWidth: 680, margin: '0 auto' }}>
-          <SendPanel />
-        </div>
+        activeTransfers.length > 0 ? (
+          <div className="dashboard">
+            <div className="dashboard-col">
+              <SendPanel />
+            </div>
+            <div className="dashboard-col">
+              <TransfersPanel onPreviewImage={setPreviewImage} />
+            </div>
+          </div>
+        ) : (
+          <div style={{ maxWidth: 680, margin: '0 auto' }}>
+            <SendPanel />
+          </div>
+        )
       )}
 
       {activeTab === 'devices' && <DevicesPanel />}
