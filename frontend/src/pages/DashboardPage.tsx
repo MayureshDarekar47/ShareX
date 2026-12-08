@@ -1104,46 +1104,6 @@ export default function DashboardPage() {
 
   return (
     <div className="fade-in" style={{ paddingTop: '1.5rem' }}>
-      {/* Device Info & Quick Name Change Bar */}
-      {activeTab === 'send' && (
-        <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: '0.75rem 1.25rem',
-          background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.06) 100%)',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--border-default)',
-          marginBottom: '1.25rem',
-          flexWrap: 'wrap',
-          gap: '0.75rem',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div className="device-avatar" style={{ width: 38, height: 38, fontSize: '1.3rem', borderRadius: 'var(--radius-md)' }}>
-            {getDeviceEmoji(myDevice?.os || 'windows')}
-          </div>
-          <div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>
-              Your Active Device
-            </div>
-            <div style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
-              {myDevice?.name || 'My Device'}
-            </div>
-          </div>
-        </div>
-        <button
-          className="btn btn-ghost btn-sm"
-          onClick={openNameSetup}
-          id="change-device-name-btn"
-          style={{ border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', gap: '0.35rem', background: 'var(--bg-elevated)' }}
-        >
-          <span>✏️</span> Change Name
-        </button>
-      </div>
-      )}
-
       {/* Bluetooth style incoming connection request modal/banner */}
       {incomingConnectRequest && (
         <div
