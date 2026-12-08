@@ -1143,7 +1143,31 @@ export default function DashboardPage() {
   };
 
   return (
-    <div className="fade-in" style={{ paddingTop: '1.5rem' }}>
+    <div className="fade-in" style={{ paddingTop: '0.75rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem' }}>
+        <button
+          type="button"
+          onClick={() => copyUrl('https://sharex-mayur.vercel.app/')}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            padding: '0.3rem 0.85rem',
+            borderRadius: '999px',
+            background: 'var(--bg-elevated)',
+            border: '1px solid var(--border-default)',
+            color: 'var(--text-accent)',
+            fontSize: '0.78rem',
+            fontWeight: 600,
+            cursor: 'pointer',
+          }}
+          title="Click to copy website URL"
+        >
+          <span>🔗</span>
+          <span>https://sharex-mayur.vercel.app/</span>
+          <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>{copied ? '✓' : '📋'}</span>
+        </button>
+      </div>
       {/* Bluetooth style incoming connection request modal/banner */}
       {incomingConnectRequest && (
         <div
